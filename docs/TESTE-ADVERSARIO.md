@@ -118,9 +118,25 @@ via DevTools do navegador controlado.
   `try{const r=window.top;r!==null&&r!==window.self&&(r.location.href=window.self.location.href)}catch{}`):
   mesmo método, preview local do novo build — **0 mensagens de
   console**. O frame-buster não gera mensagem quando a página está no
-  topo (`window.top === window.self`, nenhuma escrita acontece). Ponto
-  do console **fechado por rota headless** para o novo build; a
-  re-verificação final será no site publicado após o deploy.
+  topo (`window.top === window.self`, nenhuma escrita acontece).
+- **Site publicado após o deploy (HEAD `e836f3c`, bundle
+  `index-B8t5k-8j.js`), verificação final 08/12/2026 ~14:51 (-03):**
+  site baixado do Pages (HTML + JS + CSS + 62 fontes, 65 arquivos) e
+  servido localmente, rodado no headless shell. App montou, valores
+  renderizados (`R$&nbsp;2.017.600`), canvas 3D presente sem fallback.
+  Console: **ZERO erros, ZERO warnings, ZERO mensagens do site**.
+  Ressalva registrada com honestidade: nas variantes headless com WebGL
+  por software, o driver SwiftShader do próprio Chromium emite avisos
+  INFO no console (`Automatic fallback to software WebGL has been
+  deprecated` com `--use-angle=swiftshader`; `GL Driver Message ...
+  GPU stall due to ReadPixels` com `--enable-unsafe-swiftshader`) —
+  são mensagens do driver de GL por software do ambiente de teste, não
+  do site: o app não chama `readPixels` nem usa `preserveDrawingBuffer`
+  (o stall vem do readback do compositor do headless). Na variante sem
+  GPU (`--disable-gpu`, caminho de fallback) o console tem **0 linhas**.
+  E no navegador real, com WebGL por hardware, a releitura ao vivo do
+  Manoel (08/12/2026 ~11:42) confirmou o console TOTALMENTE silencioso
+  — zero mensagens de qualquer nível.
 
 ## Vetores NÃO tentados nesta release (limitação registrada)
 
