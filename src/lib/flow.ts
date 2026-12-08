@@ -306,11 +306,24 @@ export function construirFluxo(periodoId: string, categoriaId: string, cenarioId
     })),
   });
 
+  // O d3-sankey pode devolver a coordenada do último nó 1e-13 além da
+  // extensão (erro de ponto flutuante: y1 = 560.0000000000001 — achado
+  // pelos testes de propriedade em 2026-12-08, caso 2026-10/custos/base).
+  // A trava aqui garante o invariante "todo nó dentro da extensão" para
+  // qualquer combinação — sem efeito visual (sub-pixel).
   const nos: NoLayout[] = resultado.nodes.map((n) => ({
     ...n,
+    x0: Math.max(0, Math.min(960, n.x0 ?? 0)),
+    x1: Math.max(0, Math.min(960, n.x1 ?? 0)),
+    y0: Math.max(0, Math.min(560, n.y0 ?? 0)),
+    y1: Math.max(0, Math.min(560, n.y1 ?? 0)),
     info: NOS.find((x) => x.id === n.id) ?? n,
   }));
-  const ligacoes: LigacaoLayout[] = resultado.links;
+  const ligacoes: LigacaoLayout[] = resultado.links.map((l) => ({
+    ...l,
+    y0: Math.max(0, Math.min(560, l.y0 ?? 0)),
+    y1: Math.max(0, Math.min(560, l.y1 ?? 0)),
+  }));
 
   const totais: Totais = {
     receita,

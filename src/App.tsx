@@ -67,7 +67,16 @@ export default function App() {
       scroller = scrollama();
       scroller
         .setup({ step: ".etapa", offset: 0.6 })
-        .onStepEnter((resposta) => setEtapaAtiva(resposta.index));
+        .onStepEnter((resposta) => setEtapaAtiva(resposta.index))
+        .onStepExit((resposta) => {
+          // Ao rolar para cima saindo de uma etapa, a etapa anterior volta
+          // a ser a ativa. Sem isso o indicador ficava preso na última
+          // etapa visitada: voltar ao topo com Home mantinha "Etapa 6 de 6"
+          // com a etapa 1 na tela (achado do teste manual 2026-12-08).
+          if (resposta.direction === "up") {
+            setEtapaAtiva(Math.max(0, resposta.index - 1));
+          }
+        });
     } catch {
       scroller = null;
     }
