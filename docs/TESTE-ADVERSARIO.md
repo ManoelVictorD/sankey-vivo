@@ -93,6 +93,39 @@ via DevTools do navegador controlado.
    com o risco residual avaliado como baixo (sem login, sem ação com
    estado). Re-verificado: o console headless ficou com zero mensagens.
 
+3. **Sem favicon — todo navegador de verdade pedia `/favicon.ico`,
+   recebia 404 e registrava erro no console (A39).** O site não tinha
+   favicon declarado em lugar nenhum (sem `link` no `index.html`, sem
+   arquivo em `public/`, HTML publicado sem link de ícone,
+   `/favicon.ico` → 404) — e as verificações headless anteriores não
+   pegaram porque o headless shell **não pede favicon** (confirmado
+   empiricamente em 08/12/2026: log do servidor servindo o build mostra
+   `GET /`, CSS, JS e fontes, mas nenhuma requisição de favicon).
+   **Correção (08/12/2026):** `public/favicon.svg` criado (três fluxos
+   convergindo — receita → custos → lucro — na paleta do site: roxo
+   `#3B0F7A`/`#5B21B6`/`#7C3AED`, âmbar `#D97706`, verde `#15803D`) e
+   `<link rel="icon" type="image/svg+xml" href="/favicon.svg">` no
+   `index.html` (o Vite rebasa para `./favicon.svg` no build, com
+   `base: "./"`). Com o ícone declarado, o navegador pede o SVG
+   declarado e **não** pede `/favicon.ico`.
+   **Verificação (método registrado com honestidade):** build
+   reconstruído e servido localmente — `curl` confirma
+   `/favicon.svg` → **200**, HTML construído contém o link do ícone,
+   SVG válido (XML parseado) e idêntico entre `public/` e `dist/`;
+   testes (51), typecheck e lint verdes. O Chrome real local
+   (`/opt/meta-chromium/chrome` 158, via `hatch-chromium-sandbox` +
+   Playwright já instalado) **abre, mas não tem rede dentro do
+   sandbox** (`ERR_INTERNET_DISCONNECTED` para qualquer host e
+   `ERR_CONNECTION_REFUSED` em `127.0.0.1:4173` — o namespace de rede
+   é isolado e a ponte de proxy do sandbox não está ativa para este
+   contexto), então o carregamento da página no navegador de verdade
+   com leitura do console **não foi possível aqui** e fica pendente de
+   releitura ao vivo no navegador de verdade (mesmo procedimento da
+   releitura do Manoel de 08/12/2026 ~11:42). O headless shell do novo
+   build confirma app montado, valores renderizados e **zero
+   mensagens de console** — mas, como registrado acima, ele não pede
+   favicon e portanto não valida este fix.
+
 ### Console (headless) — evidências
 
 - **Build publicado (HEAD `8a871e2b`), verificação do coordenador,

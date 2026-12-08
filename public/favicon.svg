@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon do sankey-vivo: três fluxos (receita → custos → lucro)
+       convergindo da esquerda para a direita, como um diagrama de Sankey.
+       Paleta do site: roxo #3B0F7A/#5B21B6/#7C3AED, âmbar #D97706,
+       verde #15803D. Criado em 08/12/2026: o site não tinha favicon e
+       todo navegador pedia /favicon.ico, recebia 404 e registrava erro
+       no console (A39). -->
+  <rect width="64" height="64" rx="14" fill="#3B0F7A" />
+  <path d="M6 14 C 22 14, 26 20, 58 20 L 58 28 C 30 28, 24 22, 6 22 Z" fill="#D97706" />
+  <path d="M6 28 C 24 28, 30 32, 58 32 L 58 38 C 28 38, 22 34, 6 34 Z" fill="#7C3AED" />
+  <path d="M6 40 C 22 40, 26 44, 58 44 L 58 52 C 30 52, 24 48, 6 48 Z" fill="#15803D" />
+</svg>
