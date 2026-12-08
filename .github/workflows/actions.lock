@@ -24,6 +24,12 @@ workflows:
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde'
         - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
+    '.github/workflows/pages.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
+        - 'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d'
+        - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
+        - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
         ref: 'v5.0.5'
@@ -45,11 +51,21 @@ dependencies:
         commit: 'sha1-fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d':
+        ref: 'v6.0.0'
+        commit: 'sha1-45bfe0192ca1faeb007ade9deae92b16b8254a0d'
+        owner_id: 44036562
+        repo_id: 513659658
     'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec':
         ref: 'v5.0.1'
         commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
         owner_id: 44036562
         repo_id: 476372928
+    'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346':
+        ref: 'v5.0.1'
+        commit: 'sha1-368f82528645a54fb793d4d04e342629a3f51346'
+        owner_id: 44036562
+        repo_id: 438112499
     'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020':
         ref: 'v4.4.0'
         commit: 'sha1-49933ea5288caeca8642d1e84afbd3f7d6820020'
