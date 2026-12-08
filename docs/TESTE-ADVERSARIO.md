@@ -111,7 +111,14 @@ via DevTools do navegador controlado.
   `CONSOLE` no stderr (as linhas `dbus`/`vaapi`/`proxy` são ruído do
   próprio Chromium headless sem sessão gráfica, não mensagens da
   página). O DOM despejado confirma que o app montou e renderizou os
-  valores (`R$&nbsp;2.017.600` de receita anual no cenário base). Ponto
+  valores (`R$&nbsp;2.017.600` de receita anual no cenário base).
+- **Com o frame-buster** (build seguinte, `src/main.tsx` com o
+  frame-buster nas primeiras linhas, bundle `index-B8t5k-8j.js` —
+  minificado como
+  `try{const r=window.top;r!==null&&r!==window.self&&(r.location.href=window.self.location.href)}catch{}`):
+  mesmo método, preview local do novo build — **0 mensagens de
+  console**. O frame-buster não gera mensagem quando a página está no
+  topo (`window.top === window.self`, nenhuma escrita acontece). Ponto
   do console **fechado por rota headless** para o novo build; a
   re-verificação final será no site publicado após o deploy.
 
