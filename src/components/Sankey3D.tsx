@@ -72,7 +72,8 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // three 0.187 removeu PCFSoftShadowMap (vira warning no console e quebra o A39); PCFShadowMap e o substituto valido.
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
