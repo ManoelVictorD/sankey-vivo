@@ -67,8 +67,8 @@ fluxo na hora.
 
 ## Como rodar
 
-Pré-requisitos: **Node.js ≥ 24.22.3** (o binário em
-`~/workspace/tools/node-24.22.3/bin` no ambiente de desenvolvimento).
+Pré-requisitos: **Node.js ≥ 24.24.0** (o binário em
+`~/workspace/tools/node-24.24.0/bin` no ambiente de desenvolvimento).
 
 ```bash
 npm ci
