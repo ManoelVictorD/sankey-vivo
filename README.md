@@ -104,6 +104,8 @@ visual genérico “cara de IA”.
   SRI — na verdade, nenhuma dependência externa: tudo é bundlado via npm.
 - Filtros validados (falha fechada: id desconhecido volta aos padrões, nunca
   desenha fluxo inválido); CSV sem injeção de fórmula.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/traffic/ed690vqh0ezslqlrqiawqmlhj/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 - Ver `SECURITY.md` (como reportar) e `THREAT-MODEL.md` (modelo de ameaças,
   exceções e mapa OWASP).
 

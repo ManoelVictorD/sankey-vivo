@@ -84,3 +84,8 @@ mesma passada): `docs/TESTE-ADVERSARIO.md`.
 - **A08 Software or Data Integrity Failures:** lockfiles versionados, SHA pins, `actions.lock` verificado no CI.
 - **A09 Security Logging and Alerting Failures:** N/A — sem back-end; alertas do GitHub (Dependabot, secret scanning, code scanning) ativos no repo.
 - **A10 Mishandling of Exceptional Conditions:** erro em validação → volta aos padrões ou lança antes de desenhar; nunca falha aberto (nunca exibe fluxo com dado inválido).
+
+## Canary token — tripwire de detecção (A49, plantada 11/12/2026)
+
+- **URL:** https://canarytokens.com/traffic/ed690vqh0ezslqlrqiawqmlhj/contact.php (tipo URL, nunca credencial)
+- **Alerta:** victorduarterabelo@gmail.com — se a URL for acessada, um alerta vai para o e-mail de monitoramento.
