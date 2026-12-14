@@ -96,8 +96,8 @@ Fechamento da auditoria integral: cobertura declarada **por catálogo e por
 superfície**, nunca absoluta. Catálogos: OWASP Top10 2025/ASVS 5/API 2023/
 LLM+Agentic 2026/MCP, MITRE ATT&CK/ATLAS, CWE Top25 2025, NIST CSF2/SSDF/
 AI RMF, CIS v8.1, CISA KEV, STRIDE/LINDDUN, SLSA v1.2, LGPD/ANPD.
-Superfície deste repo: ia, web.
-Nível ASVS (A58): L2 (login/dados ou MCP/IA). Achado mapeia ASVS+OWASP+CWE.
+Superfície deste repo: web. (Sem LLM/MCP/ML no repo — auditoria 14/12.)
+Nível ASVS (A58): L1 aplicável (estático/sem login, sem IA/MCP). Achado mapeia ASVS+OWASP+CWE.
 Evidência automatizada presente: Gitleaks+TruffleHog `--results=verified,unknown` (action injeta `--fail`; repetir a flag quebra o CLI — provado em log 13/12); SBOM CycloneDX em CI; ZAP baseline agendado; uptime horário Pages (A28); console silencioso A39 em CI.
 KEV∩inventário (A60): catálogo CISA KEV 2026.12.11 (11/12/2026) × alertas
 Dependabot abertos = **0 matches** em 13/12/2026 (alertas abertos: 0).
@@ -125,11 +125,11 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 11 | Desserialização/upload/path traversal | N/A | superfície inexistente neste repo (backend/desktop/mcp) — nunca por improbabilidade |
 | 12 | XXE/zip-slip | N/A | superfície inexistente neste repo (backend/desktop) — nunca por improbabilidade |
 | 13 | Rate limit/custo/DoS | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 14 | Prompt injection | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 15 | Excessive agency/tool misuse MCP | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 16 | Tool poisoning/memória/RAG | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 17 | Vazamento prompt/PII em LLM | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 18 | Modelo ML malicioso/pickle | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 14 | Prompt injection | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
+| 15 | Excessive agency/tool misuse MCP | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
+| 16 | Tool poisoning/memória/RAG | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
+| 17 | Vazamento prompt/PII em LLM | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
+| 18 | Modelo ML malicioso/pickle | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
 | 19 | CI/CD poisoning/PPE | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 20 | Conta bot/GitHub roubada | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 21 | KEV sem patch | aplicável | controles da baseline + evidência em CI (ver acima) |
@@ -147,8 +147,8 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 33 | Localhost/dev server exposto | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 34 | Extensão editor/navegador maliciosa | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 35 | Malware que chama LLM/agente atacante | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 36 | Data poisoning/backdoor | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 37 | Roubo de modelo/inferência | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 36 | Data poisoning/backdoor | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
+| 37 | Roubo de modelo/inferência | N/A | superfície inexistente neste repo (sem LLM/MCP/ML) — nunca por improbabilidade |
 | 38 | Backup/ransomware/restore | N/A | superfície inexistente neste repo (backend/dados) — nunca por improbabilidade |
 | 39 | Log forjado/ausente | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 40 | Licença/acessibilidade/performance | aplicável | controles da baseline + evidência em CI (ver acima) |

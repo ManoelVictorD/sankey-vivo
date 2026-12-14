@@ -72,7 +72,7 @@ Pré-requisitos: **Node.js ≥ 24.24.0** (o binário em
 
 ```bash
 npm ci
-npm test        # 36 testes (Vitest)
+npm test        # 52 testes (Vitest; contagem estática 14/12/2026)
 npm run lint    # ESLint
 npm run build   # tsc + Vite
 npm run preview # serve o build em http://localhost:4173
@@ -122,3 +122,6 @@ visual genérico “cara de IA”.
 ## Licença
 
 MIT — ver `LICENSE`.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
