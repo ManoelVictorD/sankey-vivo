@@ -42,3 +42,14 @@ Custos operacionais
 Custos operacionais
 , overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Matriz de cobertura e estudo aplicado — fechamento 17/12/2026 (A107–A109)
+
+| Item | Contemplado | Inserido agora |
+|---|---|---|
+| Design/QA visual 3 viewports (1440/768/390), axe critical/serious, console-zero, regressão visual com baseline versionada | identidade e personalidade do domínio preservadas | `scripts/qa-visual.mjs` + job `qa-visual` no CI reprovando overflow/axe/console/diff; screenshots olhados desktop/tablet/mobile |
+| Estados carregando/vazio/erro | vazio/erro do domínio onde já existiam | skeleton carregando real (role=status) + vazio/erro com próxima ação/recuperação, exercitados no navegador pelo qa-visual |
+| Higiene de código (A107) | eslint + tsc typecheck no CI, sem monolito >800 | TODO órfão e monolito >800 conferidos nesta passada (nenhum sem dono/justificativa) |
+| Testes antecipatórios (A109) | suíte existente preservada | metamórfico (cenário otimista nunca lucra menos que pessimista), golden (participações somam 100%) e combinatorial (períodos × categorias × cenários) em tests/antecipatorios.test.ts |
+
+Cadeia referência→decisão→evidência: referência — arsenal dataviz/3D (williamngan/pts vocabulário geométrico, 14islands/r3f-scroll-rig padrão de scroll, frankxai motion QA — arsenal 17/12) + arquétipo rio do dinheiro (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); lightweight-charts N/A fluxo Sankey não é série temporal, mapa/K8s N/A; watchlist sem licença não usada; decisão — Sankey 3D scrollytelling preservado; skeleton, vazio sem faixa selecionada e erro de lucro negativo com alerta; TODO falso positivo (TODO=every em pt) reescrito no uptime.yml; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados, canvas mascarado), screenshots olhados, baselines tests/visual-baselines/.

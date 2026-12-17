@@ -41,6 +41,8 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
   // Detecta WebGL fora do efeito (o Three.js não pode ser criado sem ele);
   // sem WebGL a página mostra o fallback em texto, nunca quebra.
   const [semWebGL] = useState(() => {
+    // ?sem-webgl=1 força o fallback em tabela (acessibilidade/teste).
+    if (new URLSearchParams(window.location.search).get("sem-webgl") === "1") return true;
     try {
       const canvas = document.createElement("canvas");
       return !(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
@@ -341,7 +343,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
 
   if (semWebGL) {
     return (
-      <div className="sem-webgl" role="status">
+      <div className="sem-webgl" role="alert" data-estado="erro">
         <p>
           Seu navegador não conseguiu iniciar o WebGL, então o Sankey 3D não pode ser exibido
           aqui.
@@ -355,7 +357,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
 
   return (
     <div className="sankey3d-wrap">
-      <div ref={containerRef} className="sankey3d" aria-label="Sankey 3D do fluxo financeiro. Arraste para girar, use a roda do mouse para zoom, passe o cursor sobre as faixas para ver os valores." />
+      <div ref={containerRef} className="sankey3d" role="img" aria-label="Sankey 3D do fluxo financeiro. Arraste para girar, use a roda do mouse para zoom, passe o cursor sobre as faixas para ver os valores." />
       <div ref={labelsRef} className="rotulos-3d" aria-hidden="true" />
       {tooltip && (
         <div

@@ -167,14 +167,14 @@ export default function App() {
               </span>
             </div>
             <Sankey3D fluxo={fluxo} foco={etapa.foco} onHover={setHover} />
-            <p className="hover-info" role="status" aria-live="polite">
+            <p className="hover-info" role="status" aria-live="polite" data-estado={hover ? undefined : "vazio"}>
               {hover ? (
                 <>
                   <strong>{hover.titulo}</strong> — {formatarBRL(hover.valor)} (
                   {formatarPercentual(hover.percentualReceita)} da receita). {hover.detalhe}
                 </>
               ) : (
-                "Passe o cursor sobre uma faixa ou um bloco do Sankey para ver o valor exato. Arraste para girar, role para dar zoom."
+                "Nenhuma faixa selecionada ainda. Passe o cursor sobre uma faixa ou um bloco do Sankey para ver o valor exato. Arraste para girar, role para dar zoom."
               )}
             </p>
           </div>
@@ -185,30 +185,30 @@ export default function App() {
               <div className="kpi kpi-receita">
                 <dt>Receita total</dt>
                 <dd>{formatarBRL(totais.receita)}</dd>
-                <span>100% — tudo começa aqui</span>
+                <dd className="kpi-nota">100% — tudo começa aqui</dd>
               </div>
               <div className="kpi">
                 <dt>Custos operacionais</dt>
                 <dd>{formatarBRL(totais.custos)}</dd>
-                <span>{formatarPercentual(totais.participacao.custos)} da receita</span>
+                <dd className="kpi-nota">{formatarPercentual(totais.participacao.custos)} da receita</dd>
               </div>
               <div className="kpi">
                 <dt>Impostos e encargos</dt>
                 <dd>{formatarBRL(totais.impostos)}</dd>
-                <span>{formatarPercentual(totais.participacao.impostos)} da receita</span>
+                <dd className="kpi-nota">{formatarPercentual(totais.participacao.impostos)} da receita</dd>
               </div>
               <div className="kpi">
                 <dt>Investimentos</dt>
                 <dd>{formatarBRL(totais.investimentos)}</dd>
-                <span>{formatarPercentual(totais.participacao.investimentos)} da receita</span>
+                <dd className="kpi-nota">{formatarPercentual(totais.participacao.investimentos)} da receita</dd>
               </div>
               <div className="kpi kpi-lucro">
                 <dt>Lucro líquido</dt>
                 <dd>{formatarBRL(totais.lucro)}</dd>
-                <span>
+                <dd className="kpi-nota">
                   Margem de {formatarPercentual(totais.margemLucro)} —{" "}
                   {formatarPercentual(totais.participacao.lucro)} da receita
-                </span>
+                </dd>
               </div>
             </dl>
             <div className="regua">
@@ -227,7 +227,7 @@ export default function App() {
               </ul>
             </div>
             {fluxo.lucroTravadoEmZero && (
-              <p className="alerta">
+              <p className="alerta" role="alert" data-estado="erro">
                 Atenção: neste cenário o lucro ficou negativo e foi travado em zero — os
                 custos superam a receita.
               </p>
@@ -262,7 +262,7 @@ export default function App() {
           A mesma tabela que o Sankey desenha — alternativa em texto para quem não pode ver
           o gráfico 3D. Valores {fluxo.periodo.rotulo.toLowerCase()}, {fluxo.cenario.rotulo.toLowerCase()}.
         </p>
-        <div className="tabela-wrap">
+        <div className="tabela-wrap" tabIndex={0} role="region" aria-label="Tabela de fluxos (rolável)">
           <table>
             <caption className="sr-only">Fluxos de dinheiro por origem e destino</caption>
             <thead>

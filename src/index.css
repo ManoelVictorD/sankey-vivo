@@ -5,7 +5,7 @@
   --violeta: #5b21b6;
   --violeta-escuro: #3b0f7a;
   --violeta-claro: #ede9fe;
-  --dourado: #d97706;
+  --dourado: #b45309;
   --dourado-claro: #fef3c7;
   --fundo: #faf7ff;
   --superficie: #ffffff;
@@ -333,7 +333,7 @@ button:focus-visible {
   color: var(--violeta);
 }
 
-.kpi span {
+.kpi span, .kpi .kpi-nota {
   grid-column: 1 / -1;
   font-size: 0.85rem;
   color: var(--grafite-suave);
@@ -630,3 +630,12 @@ tfoot td {
     grid-template-columns: 1fr;
   }
 }
+
+/* Estado carregando (fechamento 17/12/2026, A95): skeleton de boot
+   visível até o script principal renderizar; removido na renderização.
+   Sem layout shift: altura mínima reservada, spinner com reduced-motion. */
+.estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:2rem auto;padding:1.2rem;min-height:180px;font-weight:600}
+.estado-carregando-spinner{width:28px;height:28px;border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
+.estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
+@keyframes estado-girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.estado-carregando-spinner{animation:none}}

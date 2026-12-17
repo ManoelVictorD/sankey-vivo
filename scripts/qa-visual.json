@@ -1,0 +1,29 @@
+{
+  "dir": "dist",
+  "base": "/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 1500,
+  "esperarTexto": "Para onde vai o dinheiro",
+  "estados": {
+    "bloquear": [
+      "assets/[^/]+\\.js"
+    ],
+    "vazio": {
+      "acoes": [],
+      "esperarTexto": "Nenhuma faixa selecionada ainda"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "hash": "?sem-webgl=1"
+        }
+      ],
+      "esperarTexto": "não conseguiu iniciar o WebGL"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 conferidas visualmente; canvas 3D mascarado; teto diff 4,5% cross-env; axe critical/serious e console-zero reprovam; console-zero ignora apenas warning de performance do driver GPU (ReadPixels), nunca mensagem do app",
+  "ignorarConsolePadrao": "GL Driver Message.*GPU stall due to ReadPixels"
+}
