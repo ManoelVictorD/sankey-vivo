@@ -18,6 +18,10 @@ impostos → investimentos → lucro), com anotações que contam a história.
 Filtros ao vivo (por período, por categoria, por cenário) redesenham o
 fluxo na hora.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor (validada — 6 perguntas)
 
 1. **Quem paga:** dona(o) de PME, contador e consultor que precisam explicar
