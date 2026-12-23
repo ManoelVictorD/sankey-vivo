@@ -12,6 +12,14 @@ import {
   formatarPercentual,
   type Fluxo,
 } from "../lib/flow";
+import {
+  MonitorQualidadeAdaptativa,
+  classificaGpuTier,
+  movimentoReduzido,
+  perfilQualidadeAdaptativa,
+  pixelRatioDoTier,
+  sondaSinaisGpu,
+} from "../lib/gpu-quality";
 
 export interface HoverInfo {
   titulo: string;
@@ -40,16 +48,13 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
   const labelsRef = useRef<HTMLDivElement>(null);
   // Detecta WebGL fora do efeito (o Three.js não pode ser criado sem ele);
   // sem WebGL a página mostra o fallback em texto, nunca quebra.
-  const [semWebGL] = useState(() => {
-    // ?sem-webgl=1 força o fallback em tabela (acessibilidade/teste).
-    if (new URLSearchParams(window.location.search).get("sem-webgl") === "1") return true;
-    try {
-      const canvas = document.createElement("canvas");
-      return !(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
-    } catch {
-      return true;
-    }
-  });
+  // Tier de GPU medido (A169); ?sem-webgl=1 forca o fallback em tabela.
+  const [tierInicial] = useState(() => classificaGpuTier(sondaSinaisGpu()));
+  const [semWebGL, setSemWebGL] = useState(
+    () =>
+      new URLSearchParams(window.location.search).get("sem-webgl") === "1" ||
+      tierInicial === "sem-webgl",
+  );
   const [tooltip, setTooltip] = useState<{ x: number; y: number; info: HoverInfo } | null>(null);
   const focoRef = useRef(foco);
   const fluxoRef = useRef(fluxo);
@@ -65,15 +70,20 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
     const container = containerRef.current;
     if (!container || semWebGL) return;
 
+    const perfil = perfilQualidadeAdaptativa(tierInicial);
+    const reduzido = movimentoReduzido();
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ antialias: perfil.antialias, alpha: true });
     } catch {
-      // A detecção acima já cobre o caso comum; aqui só não quebramos.
+      // Falha de criacao: fallback visivel em tabela, nunca quebra.
+      queueMicrotask(() => setSemWebGL(true));
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
+    renderer.setPixelRatio(pixelRatioDoTier(perfil, window.devicePixelRatio));
+    renderer.shadowMap.enabled = perfil.sombras;
+    const aoPerderContexto = () => setSemWebGL(true);
+    renderer.domElement.addEventListener("webglcontextlost", aoPerderContexto);
     // three 0.187 removeu PCFSoftShadowMap (vira warning no console e quebra o A39); PCFShadowMap e o substituto valido.
     renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
@@ -85,7 +95,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
     camera.position.set(0, 0, 26);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
+    controls.enableDamping = perfil.rotacaoAutomatica && !reduzido;
     controls.dampingFactor = 0.08;
     controls.minDistance = 8;
     controls.maxDistance = 45;
@@ -94,8 +104,8 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
     scene.add(new THREE.AmbientLight(0xffffff, 0.75));
     const sol = new THREE.DirectionalLight(0xffffff, 1.6);
     sol.position.set(6, 10, 12);
-    sol.castShadow = true;
-    sol.shadow.mapSize.set(2048, 2048);
+    sol.castShadow = perfil.sombras;
+    sol.shadow.mapSize.set(perfil.mapaSombra, perfil.mapaSombra);
     scene.add(sol);
     const preenchimento = new THREE.DirectionalLight(0xd97706, 0.35);
     preenchimento.position.set(-8, -4, 6);
@@ -134,8 +144,8 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
       });
       const caixa = new THREE.Mesh(new THREE.BoxGeometry(largura, altura, 0.9), material);
       caixa.position.set(centro.x, centro.y, 0);
-      caixa.castShadow = true;
-      caixa.receiveShadow = true;
+      caixa.castShadow = perfil.sombras;
+      caixa.receiveShadow = perfil.sombras;
       caixa.userData = {
         tipo: "no",
         titulo: no.info.rotulo,
@@ -192,7 +202,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
         opacity: 0.55,
       });
       const fita = new THREE.Mesh(geometria, material);
-      fita.castShadow = true;
+      fita.castShadow = perfil.sombras;
       fita.userData = {
         tipo: "ligacao",
         titulo: `${rotuloNo(typeof lig.source === "object" ? lig.source.id : "")} → ${rotuloNo(typeof lig.target === "object" ? lig.target.id : "")}`,
@@ -292,16 +302,29 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
 
     let ultimoFoco = focoRef.current;
     let parado = false;
+    // Benchmark de frame time (A169): ajusta pixelRatio e sombra.
+    const monitor = new MonitorQualidadeAdaptativa(tierInicial, (tier) => {
+      const novoPerfil = perfilQualidadeAdaptativa(tier);
+      renderer.setPixelRatio(pixelRatioDoTier(novoPerfil, window.devicePixelRatio));
+      renderer.shadowMap.enabled = novoPerfil.sombras;
+      sol.castShadow = novoPerfil.sombras;
+      redimensionar();
+    });
+    let ultimoFrame = performance.now();
     const vetor = new THREE.Vector3();
     const animar = () => {
       if (parado) return;
       requestAnimationFrame(animar);
+      const agora = performance.now();
+      monitor.registrarFrame(agora - ultimoFrame);
+      ultimoFrame = agora;
       if (focoRef.current !== ultimoFoco) {
         ultimoFoco = focoRef.current;
         atualizarDesejado();
       }
-      alvoCamera.lerp(desejadoCamera, 0.045);
-      alvoOlhar.lerp(desejadoOlhar, 0.06);
+      // Movimento reduzido: camera vai direto ao foco, sem deslize.
+      alvoCamera.lerp(desejadoCamera, reduzido ? 1 : 0.045);
+      alvoOlhar.lerp(desejadoOlhar, reduzido ? 1 : 0.06);
       camera.position.copy(alvoCamera);
       controls.target.copy(alvoOlhar);
       controls.update();
@@ -322,6 +345,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
 
     return () => {
       parado = true;
+      renderer.domElement.removeEventListener("webglcontextlost", aoPerderContexto);
       observador.disconnect();
       renderer.domElement.removeEventListener("pointermove", aoMoverPonteiro);
       controls.dispose();      grupo.traverse((obj) => {
@@ -339,11 +363,11 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
       for (const r of rotulos) r.el.remove();
     };
     // Reconstroi a cena quando o fluxo muda (filtros redesenham o Sankey).
-  }, [fluxo, semWebGL]);
+  }, [fluxo, semWebGL, tierInicial]);
 
   if (semWebGL) {
     return (
-      <div className="sem-webgl" role="alert" data-estado="erro">
+      <div className="sem-webgl" role="alert" data-estado="erro" data-fallback-sem-webgl="true" data-gpu-tier={tierInicial}>
         <p>
           Seu navegador não conseguiu iniciar o WebGL, então o Sankey 3D não pode ser exibido
           aqui.
@@ -357,7 +381,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
 
   return (
     <div className="sankey3d-wrap">
-      <div ref={containerRef} className="sankey3d" role="img" aria-label="Sankey 3D do fluxo financeiro. Arraste para girar, use a roda do mouse para zoom, passe o cursor sobre as faixas para ver os valores." />
+      <div ref={containerRef} className="sankey3d" data-gpu-tier={tierInicial} role="img" aria-label="Sankey 3D do fluxo financeiro. Arraste para girar, use a roda do mouse para zoom, passe o cursor sobre as faixas para ver os valores." />
       <div ref={labelsRef} className="rotulos-3d" aria-hidden="true" />
       {tooltip && (
         <div
