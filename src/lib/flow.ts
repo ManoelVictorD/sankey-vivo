@@ -86,7 +86,7 @@ export const CENARIOS: Cenario[] = [
   {
     id: "pessimista",
     rotulo: "Cenário pessimista",
-    descricao: "Vendas 15% menores. O lucro encolhe — é ele que absorve o choque.",
+    descricao: "Vendas 15% menores. O lucro encolhe, é ele que absorve o choque.",
     multiplicadores: { receita: 0.85, custos: 0.98, impostos: 0.88, investimentos: 0.7, lucro: 1 },
   },
 ];
@@ -403,7 +403,7 @@ export function fluxoParaCSV(fluxo: Fluxo): string {
     `margem_lucro_pct;${fluxo.totais.margemLucro.toFixed(1).replace(".", ",")}`,
     `periodo;${fluxo.periodo.rotulo}`,
     `cenario;${fluxo.cenario.rotulo}`,
-    "fonte;DADOS SIMULADOS — Mercado São José (empresa fictícia)",
+    "fonte;DADOS SIMULADOS, Mercado São José (empresa fictícia)",
   ];
   return linhas.join("\n");
 }
@@ -413,7 +413,7 @@ export function fluxoParaJSON(fluxo: Fluxo): string {
   return JSON.stringify(
     {
       projeto: "sankey-vivo",
-      aviso: "DADOS SIMULADOS — empresa fictícia, valores ilustrativos.",
+      aviso: "DADOS SIMULADOS, empresa fictícia, valores ilustrativos.",
       periodo: fluxo.periodo.rotulo,
       categoria: fluxo.categoria.rotulo,
       cenario: fluxo.cenario.rotulo,
@@ -453,7 +453,7 @@ export const ETAPAS: EtapaHistoria[] = [
     rotulo: "Etapa 1 de 6",
     titulo: "Para onde vai o dinheiro?",
     texto:
-      "Toda a receita da empresa entra por um único cano — e se divide em quatro destinos. Neste Sankey, a largura de cada faixa é o valor: quanto mais larga, mais dinheiro passa por ali. Role para percorrer o fluxo.",
+      "Toda a receita da empresa entra por um único cano, e se divide em quatro destinos. Neste Sankey, a largura de cada faixa é o valor: quanto mais larga, mais dinheiro passa por ali. Role para percorrer o fluxo.",
     foco: null,
   },
   {
@@ -461,7 +461,7 @@ export const ETAPAS: EtapaHistoria[] = [
     rotulo: "Etapa 2 de 6",
     titulo: "A receita entra",
     texto:
-      "Tudo começa no faturamento: vendas do mês, no balcão e na entrega. É o único lugar de onde o dinheiro vem — por isso cada real gasto aqui dentro precisa ser justificado. No ano, a receita simulada passa de R$ 2 milhões.",
+      "Tudo começa no faturamento: vendas do mês, no balcão e na entrega. É o único lugar de onde o dinheiro vem, por isso cada real gasto aqui dentro precisa ser justificado. No ano, a receita simulada passa de R$ 2 milhões.",
     foco: "receita",
   },
   {
@@ -469,7 +469,7 @@ export const ETAPAS: EtapaHistoria[] = [
     rotulo: "Etapa 3 de 6",
     titulo: "Custos operacionais: o maior cano",
     texto:
-      "Seis em cada dez reais vão para manter a loja funcionando. Pessoal é a maior fatia — quase metade dos custos — seguida pelos fornecedores. É aqui que um pequeno vazamento vira um rombo no fim do mês.",
+      "Seis em cada dez reais vão para manter a loja funcionando. Pessoal é a maior fatia, quase metade dos custos, seguida pelos fornecedores. É aqui que um pequeno vazamento vira um rombo no fim do mês.",
     foco: "custos",
   },
   {
@@ -477,7 +477,7 @@ export const ETAPAS: EtapaHistoria[] = [
     rotulo: "Etapa 4 de 6",
     titulo: "Impostos e encargos",
     texto:
-      "Quase um quinto da receita vira tributo: o Simples Nacional leva a maior parte, com ICMS e INSS patronal completando a conta. Não é escolha — é obrigação. Mas entender o tamanho dela muda a precificação.",
+      "Quase um quinto da receita vira tributo: o Simples Nacional leva a maior parte, com ICMS e INSS patronal completando a conta. Não é escolha, é obrigação. Mas entender o tamanho dela muda a precificação.",
     foco: "impostos",
   },
   {
@@ -485,7 +485,7 @@ export const ETAPAS: EtapaHistoria[] = [
     rotulo: "Etapa 5 de 6",
     titulo: "Investimentos: o dinheiro que volta",
     texto:
-      "Menos de um décimo da receita é reinvestido: equipamentos, tecnologia e capacitação da equipe. É a menor faixa do fluxo — e a que decide se a empresa cresce ou só sobrevive.",
+      "Menos de um décimo da receita é reinvestido: equipamentos, tecnologia e capacitação da equipe. É a menor faixa do fluxo, e a que decide se a empresa cresce ou só sobrevive.",
     foco: "investimentos",
   },
   {
@@ -493,7 +493,7 @@ export const ETAPAS: EtapaHistoria[] = [
     rotulo: "Etapa 6 de 6",
     titulo: "O que sobra: o lucro",
     texto:
-      "Depois de pagar custos, impostos e investimentos, sobra o lucro líquido — cerca de 14% da receita no cenário base. Ele é o amortecedor: quando as vendas caem, é ele que encolhe primeiro. Troque o cenário acima e veja.",
+      "Depois de pagar custos, impostos e investimentos, sobra o lucro líquido, cerca de 14% da receita no cenário base. Ele é o amortecedor: quando as vendas caem, é ele que encolhe primeiro. Troque o cenário acima e veja.",
     foco: "lucro",
   },
 ];

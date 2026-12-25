@@ -337,7 +337,19 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
           vetor.copy(r.pos).project(camera);
           const visivel = vetor.z < 1;
           r.el.style.display = visivel ? "block" : "none";
-          r.el.style.transform = `translate(-50%, -50%) translate(${(vetor.x * 0.5 + 0.5) * rect.width}px, ${(-vetor.y * 0.5 + 0.5) * rect.height}px)`;
+          // Rotulo sempre dentro da tela: centro limitado pela
+          // metade do rotulo mais margem, nas duas bordas.
+          const metadeLargura = r.el.offsetWidth / 2;
+          const metadeAltura = r.el.offsetHeight / 2;
+          const x = Math.min(
+            Math.max((vetor.x * 0.5 + 0.5) * rect.width, metadeLargura + 4),
+            Math.max(metadeLargura + 4, rect.width - metadeLargura - 4),
+          );
+          const y = Math.min(
+            Math.max((-vetor.y * 0.5 + 0.5) * rect.height, metadeAltura + 4),
+            Math.max(metadeAltura + 4, rect.height - metadeAltura - 4),
+          );
+          r.el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
         }
       }
     };
@@ -373,7 +385,7 @@ export default function Sankey3D({ fluxo, foco, onHover }: Props) {
           aqui.
         </p>
         <p>
-          A tabela completa com todos os fluxos está logo abaixo — nenhum dado se perde.
+          A tabela completa com todos os fluxos está logo abaixo, nenhum dado se perde.
         </p>
       </div>
     );

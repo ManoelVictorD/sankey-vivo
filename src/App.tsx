@@ -108,7 +108,7 @@ export default function App() {
           redesenhar o fluxo ao vivo.
         </p>
         <p className="aviso-simulado">
-          Todos os valores são <strong>simulados</strong> e ilustrativos — empresa fictícia
+          Todos os valores são <strong>simulados</strong> e ilustrativos, empresa fictícia
           (“Mercado São José”, comércio varejista). Nenhum número real de nenhuma empresa foi
           usado.
         </p>
@@ -159,7 +159,7 @@ export default function App() {
           <div className="cartao-grafico">
             <div className="grafico-cabecalho">
               <h2>
-                Fluxo financeiro — {fluxo.periodo.rotulo}
+                Fluxo financeiro: {fluxo.periodo.rotulo}
                 {selecao.categoriaId !== "todas" && ` · ${fluxo.categoria.rotulo}`}
               </h2>
               <span className="etapa-indicador">
@@ -170,7 +170,7 @@ export default function App() {
             <p className="hover-info" role="status" aria-live="polite" data-estado={hover ? undefined : "vazio"}>
               {hover ? (
                 <>
-                  <strong>{hover.titulo}</strong> — {formatarBRL(hover.valor)} (
+                  <strong>{hover.titulo}</strong>, {formatarBRL(hover.valor)} (
                   {formatarPercentual(hover.percentualReceita)} da receita). {hover.detalhe}
                 </>
               ) : (
@@ -180,12 +180,12 @@ export default function App() {
           </div>
 
           <aside className="painel-lateral" aria-label="Valores e percentuais">
-            <h2>Os números — {fluxo.periodo.rotulo}</h2>
+            <h2>Os números: {fluxo.periodo.rotulo}</h2>
             <dl className="kpis">
               <div className="kpi kpi-receita">
                 <dt>Receita total</dt>
                 <dd>{formatarBRL(totais.receita)}</dd>
-                <dd className="kpi-nota">100% — tudo começa aqui</dd>
+                <dd className="kpi-nota">100%, tudo começa aqui</dd>
               </div>
               <div className="kpi">
                 <dt>Custos operacionais</dt>
@@ -206,7 +206,7 @@ export default function App() {
                 <dt>Lucro líquido</dt>
                 <dd>{formatarBRL(totais.lucro)}</dd>
                 <dd className="kpi-nota">
-                  Margem de {formatarPercentual(totais.margemLucro)} —{" "}
+                  Margem de {formatarPercentual(totais.margemLucro)}, {" "}
                   {formatarPercentual(totais.participacao.lucro)} da receita
                 </dd>
               </div>
@@ -228,7 +228,7 @@ export default function App() {
             </div>
             {fluxo.lucroTravadoEmZero && (
               <p className="alerta" role="alert" data-estado="erro">
-                Atenção: neste cenário o lucro ficou negativo e foi travado em zero — os
+                Atenção: neste cenário o lucro ficou negativo e foi travado em zero, os
                 custos superam a receita.
               </p>
             )}
@@ -259,7 +259,7 @@ export default function App() {
           </div>
         </div>
         <p className="numeros-nota">
-          A mesma tabela que o Sankey desenha — alternativa em texto para quem não pode ver
+          A mesma tabela que o Sankey desenha, alternativa em texto para quem não pode ver
           o gráfico 3D. Valores {fluxo.periodo.rotulo.toLowerCase()}, {fluxo.cenario.rotulo.toLowerCase()}.
         </p>
         <div className="tabela-wrap" tabIndex={0} role="region" aria-label="Tabela de fluxos (rolável)">
@@ -300,7 +300,7 @@ export default function App() {
       </section>
 
       <section className="sobre" aria-label="Sobre os dados">
-        <h2>Como ler este painel — e o que ele não é</h2>
+        <h2>Como ler este painel, e o que ele não é</h2>
         <ul>
           <li>
             <strong>Dados simulados.</strong> A “Mercado São José” não existe. Os valores
@@ -309,7 +309,7 @@ export default function App() {
           </li>
           <li>
             <strong>O lucro é residual.</strong> Ele é calculado como receita menos custos,
-            impostos e investimentos — nunca digitado. Se um cenário apertar a receita, é o
+            impostos e investimentos, nunca digitado. Se um cenário apertar a receita, é o
             lucro que encolhe.
           </li>
           <li>
@@ -320,14 +320,14 @@ export default function App() {
           <li>
             <strong>Acessibilidade.</strong> Todo o conteúdo do Sankey 3D existe também na
             tabela acima, em texto. O gráfico usa cores com contraste e não depende só da
-            cor para transmitir o valor — o número está sempre junto.
+            cor para transmitir o valor, o número está sempre junto.
           </li>
         </ul>
       </section>
 
       <footer className="rodape">
         <p>
-          Sankey Vivo 1.0.0 — Sankey 3D (Three.js + d3-sankey) com scrollytelling
+          Sankey Vivo 1.0.0, Sankey 3D (Three.js + d3-sankey) com scrollytelling
           (Scrollama). Código aberto (MIT). Dados 100% simulados.
         </p>
       </footer>
