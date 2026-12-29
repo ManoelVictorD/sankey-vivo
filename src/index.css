@@ -15,6 +15,18 @@
   --verde-lucro: #15803d;
   --roxo-imposto: #7c3aed;
   --marrom-invest: #b45309;
+  /* Reserva contra deslocamento de layout (CLS, auditoria 29/12/2026):
+     largura do título em em, nunca em ch (ch muda com a fonte de
+     reserva e o título caía de 3 para 2 linhas na troca da Montserrat,
+     empurrando filtros e gráfico); altura do cabeçalho do gráfico
+     reservada no maior estado do indicador de etapa em cada faixa de
+     largura; raiz com a altura da tela para o esqueleto de carga não
+     encolher o corpo quando o aplicativo assume. */
+  --largura-titulo-topo: 12.3em;
+  --altura-titulo-3-linhas: calc(3 * 1.2em + 20px);
+  --altura-cabecalho-grafico: 37px;
+  --altura-minima-raiz: 100dvh;
+  --respiro-carregando: 3.2rem;
 }
 
 * {
@@ -90,7 +102,7 @@ h3 {
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 800;
   margin: 20px 0 8px;
-  max-width: 18ch;
+  max-width: var(--largura-titulo-topo);
 }
 
 .topo h1::after {
@@ -192,6 +204,9 @@ button:focus-visible {
   gap: 12px;
   flex-wrap: wrap;
   padding: 2px 6px 12px;
+  /* O texto do indicador de etapa muda ao rolar e, sem reserva, o
+     cabeçalho alternava entre uma e duas linhas, movendo o gráfico. */
+  min-height: var(--altura-cabecalho-grafico);
 }
 
 .grafico-cabecalho h2 {
@@ -631,10 +646,49 @@ tfoot td {
   }
 }
 
+/* Reserva do cabeçalho do gráfico por faixa de largura (CLS
+   29/12/2026): o valor é a maior altura final medida do cabeçalho na
+   faixa, para o indicador de etapa nunca mover o gráfico ao trocar de
+   texto. Fora destas faixas o cabeçalho final tem uma linha só e a
+   reserva padrão de 37px não acrescenta espaço. */
+@media (min-width: 901px) and (max-width: 1159px) {
+  :root {
+    --altura-cabecalho-grafico: 68px;
+  }
+}
+
+@media (max-width: 679px) {
+  :root {
+    --altura-cabecalho-grafico: 68px;
+  }
+}
+
+@media (max-width: 409px) {
+  :root {
+    --altura-cabecalho-grafico: 90px;
+  }
+
+  /* Nesta faixa o título final tem 3 linhas; reservar as 3 evita que a
+     troca da fonte de reserva para a Montserrat empurre o subtítulo. */
+  .topo h1 {
+    min-height: var(--altura-titulo-3-linhas);
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --altura-cabecalho-grafico: 110px;
+  }
+}
+
+#root {
+  min-height: var(--altura-minima-raiz);
+}
+
 /* Estado carregando (fechamento 17/12/2026, A95): skeleton de boot
    visível até o script principal renderizar; removido na renderização.
    Sem layout shift: altura mínima reservada, spinner com reduced-motion. */
-.estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:2rem auto;padding:1.2rem;min-height:180px;font-weight:600}
+.estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:0 auto;padding:1.2rem;padding-top:var(--respiro-carregando);min-height:180px;font-weight:600}
 .estado-carregando-spinner{width:28px;height:28px;border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
 .estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
 @keyframes estado-girar{to{transform:rotate(360deg)}}

@@ -53,3 +53,35 @@ Custos operacionais
 | Testes antecipatórios (A109) | suíte existente preservada | metamórfico (cenário otimista nunca lucra menos que pessimista), golden (participações somam 100%) e combinatorial (períodos × categorias × cenários) em tests/antecipatorios.test.ts |
 
 Cadeia referência→decisão→evidência: referência — arsenal dataviz/3D (williamngan/pts vocabulário geométrico, 14islands/r3f-scroll-rig padrão de scroll, frankxai motion QA — arsenal 17/12) + arquétipo rio do dinheiro (mocasus/unprompted), tokens (style-dictionary/terrazzo), tipografia com prova (beautiful-web-type); lightweight-charts N/A fluxo Sankey não é série temporal, mapa/K8s N/A; watchlist sem licença não usada; decisão — Sankey 3D scrollytelling preservado; skeleton, vazio sem faixa selecionada e erro de lucro negativo com alerta; TODO falso positivo (TODO=every em pt) reescrito no uptime.yml; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados, canvas mascarado), screenshots olhados, baselines tests/visual-baselines/.
+
+## AUD-04 — CLS sob rede lenta corrigido em 2026-12-29
+
+Medição da auditoria especializada de 29/12/2026 (rede lenta, CPU
+limitada): CLS 0,3730 em 1024x800 e 0,4083 em 1024x768, com
+deslocamentos em filtros, subtítulo e no contêiner do Sankey 3D.
+
+Causas confirmadas por reprodução local com os retângulos de cada
+deslocamento: (1) o título tinha `max-width: 18ch`; como `ch` depende
+da fonte, com a fonte de reserva ele ocupava 3 linhas e, ao chegar a
+Montserrat, caía para 2, subindo subtítulo, filtros e gráfico em
+62px; (2) o cabeçalho do gráfico alternava entre 37px e 68px conforme
+o texto do indicador de etapa ao rolar, movendo o Sankey; (3) o
+esqueleto de carga tinha margem superior colapsada e a raiz sem altura
+reservada, encolhendo o corpo quando o aplicativo assumia.
+
+Correção na mesma passada, sem mudar o visual final (geometria final
+idêntica nas larguras medidas): largura do título em `em` via token
+`--largura-titulo-topo`; altura do cabeçalho reservada por faixa de
+largura no maior estado final medido (token
+`--altura-cabecalho-grafico`: 68px, 90px e 110px nas faixas em que o
+indicador quebra de linha, 37px fora delas); título com reserva de 3
+linhas até 409px; raiz com altura mínima da tela e esqueleto sem
+margem colapsada; preload das cinco fontes latinas em uso injetado no
+build. Regressão em `tests/cls-reserva.test.ts`; design-lint aprovado
+com a baseline rebaixada de 209 para 207 valores crus.
+
+Re-medição local do build corrigido, mesmas condições de rede lenta e
+rolagem até o fim e de volta: CLS 0,0078 em 1024x800, 0,0125 em
+1024x768 e 0,0005 em 390x844. O resíduo é só o próprio indicador de
+etapa trocando de linha durante a rolagem, sem mover gráfico, filtros
+nem texto. AUD-04: PASSA nesta correção.
