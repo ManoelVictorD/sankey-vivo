@@ -85,3 +85,5 @@ rolagem até o fim e de volta: CLS 0,0078 em 1024x800, 0,0125 em
 1024x768 e 0,0005 em 390x844. O resíduo é só o próprio indicador de
 etapa trocando de linha durante a rolagem, sem mover gráfico, filtros
 nem texto. AUD-04: PASSA nesta correção.
+
+Veredito AUD-04 acessibilidade/performance: PASSA com axe zero violação nas 10 larguras da matriz em 29/12/2026, contraste AA mantido e CLS ao vivo sob rede lenta 0,0035 em 1024x800 e 0,0042 em 1024x768, abaixo do budget de 0,1.
