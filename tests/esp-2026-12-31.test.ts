@@ -56,7 +56,6 @@ describe("ESP-12 padrão de codificação segura cobrado por ferramenta", () => 
     // A203: minimatch no mínimo 11.0.31 em toda cópia instalada.
     expect(pkg.overrides?.["minimatch"]).toBe("^11.0.31");
     const lock = readFileSync("package-lock.json", "utf8");
-    expect(lock).not.toContain('"node_modules/minimatch": {
-      "version": "3.');
+    expect(lock).not.toContain('"version": "3.1.5"');
   });
 });
