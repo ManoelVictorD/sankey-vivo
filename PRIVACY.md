@@ -24,3 +24,12 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Operador e instrução do controlador: fronteira de 31/12/2026
+
+Os valores exibidos são simulados de empresa fictícia e nenhum dado
+pessoal entra, sai ou fica guardado em servidor. Sem dado pessoal,
+não há controlador nem operador neste produto, e a regra do artigo
+39 da LGPD não tem sobre o que incidir. Se um dia a página aceitar
+número real de empresa identificável, o registro de instrução do
+controlador nasce antes dessa coleta, nunca depois.

@@ -7,3 +7,14 @@
 - **Recuperação:** rollback pela release anterior (docs/ROLLBACK.md);
   dado local do usuário não é tocado pela recuperação.
 - **Revisão:** SLO e orçamento revistos a cada rotação de especialistas.
+
+## Caixa-preta e caixa-branca: decisão de 31/12/2026 (ESP-10)
+
+Não há serviço residente neste repositório: 0 processos próprios em
+produção, a página é estática e os números são simulados no
+navegador de quem visita. Sem comportamento de servidor para sondar
+de fora nem métrica interna de processo, o monitoramento caixa-preta
+combinado ao caixa-branca não tem superfície aqui. Gatilho nomeado:
+se o Sankey ganhar servidor próprio que responda a quem usa, esta
+decisão cai e entram sonda externa de sintoma, métrica interna de
+causa e regra de chamado ligando os dois, antes da estreia.

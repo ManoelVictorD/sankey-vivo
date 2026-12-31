@@ -31,3 +31,17 @@ Divergência resolve-se por evidência/critério da disciplina, nunca média.
 | ESP-19 Release/supply chain | PASSA | método supply chain (pinning exato, lockfile, SBOM/Scorecard), critério deps novas justificadas e fixadas → CI |
 | ESP-20 Observabilidade/incidente | PASSA | método SRE observabilidade (uptime, console-zero, runbook), critério workflows ativos → repo |
 | ESP-21 Dados/ML/IA | N/A — sem modelo ML/IA executando neste repo (superfície inexistente) | — |
+
+## Passada de especialistas de 31/12/2026: fluxo simulado sem servidor
+
+Base relida antes do push: HEAD `7f362edae9ff7e4f7ca797c2234b1d6c55a377cd`. Práticas da baseline A200 (estudo de 30/12/2026), uma por disciplina ESP-08 a ESP-14. Veredito por prática com cadeia referência, decisão e evidência; N/A só por superfície inexistente nomeada e buscada neste repositório.
+
+| Prática | Veredito | Referência, decisão e evidência |
+|---|---|---|
+| ESP-08 Desktop | N/A | Electron, BrowserWindow e setContentProtection buscados em código e dependências: nada encontrado, a entrega é página web estática, sem janela de aplicativo desktop com dado sensível para proteger de captura. |
+| ESP-09 IoT/embarcado | N/A | firmware, ESP32, MQTT e Arduino buscados no fonte: nenhum aparelho nem canal de rede de dispositivo existe neste repositório de visualização. |
+| ESP-10 Cloud/DevOps/SRE | N/A | Google SRE, monitoramento caixa-preta e caixa-branca: sem serviço residente, 0 processos próprios, decisão com gatilho registrada em docs/SLO.md nesta passada. |
+| ESP-11 Segurança ofensiva | N/A | OWASP WSTG-IDNT-04, enumeração de contas: não há cadastro, entrada, recuperação nem rota que responda sobre identificador de pessoa; os únicos identificadores são de período, categoria e cenário simulados. |
+| ESP-12 Defensiva/AppSec | PASSA | NIST SSDF PW.5.1: padrão de codificação segura de TypeScript e React versionado em docs/CODIFICACAO-SEGURA.md, cobrado por ESLint, tsc estrito e format-check no CI, com teste conferindo a presença das peças. Correção real na mesma passada: override de minimatch alargado para ^11.0.31 em toda cópia, conforme A203, pois a cópia 3.1.5 do ESLint ficava abaixo do mínimo. |
+| ESP-13 Privacidade/LGPD | N/A | LGPD artigo 39: dado simulado de empresa fictícia, nenhum dado pessoal tratado, sem controlador e sem operador; fronteira escrita no PRIVACY.md. |
+| ESP-14 QA | PASSA | NASA NPR 7150.2D, MC/DC sobre validarSelecao: tabela com caso base e um par por condição em tests/esp-2026-12-31.test.ts, 3 de 3 condições provadas independentes. |
