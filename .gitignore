@@ -16,3 +16,8 @@ Thumbs.db
 npm-debug.log*
 qa-visual-actual/
 *.tsbuildinfo
+
+# Ambiente local (ESP-18): segredo nunca versionado, exemplo sim.
+.env
+.env.*
+!.env.example

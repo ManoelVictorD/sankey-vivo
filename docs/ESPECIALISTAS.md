@@ -45,3 +45,15 @@ Base relida antes do push: HEAD `7f362edae9ff7e4f7ca797c2234b1d6c55a377cd`. Prá
 | ESP-12 Defensiva/AppSec | PASSA | NIST SSDF PW.5.1: padrão de codificação segura de TypeScript e React versionado em docs/CODIFICACAO-SEGURA.md, cobrado por ESLint, tsc estrito e format-check no CI, com teste conferindo a presença das peças. Correção real na mesma passada: override de minimatch alargado para ^11.0.31 em toda cópia, conforme A203, pois a cópia 3.1.5 do ESLint ficava abaixo do mínimo. |
 | ESP-13 Privacidade/LGPD | N/A | LGPD artigo 39: dado simulado de empresa fictícia, nenhum dado pessoal tratado, sem controlador e sem operador; fronteira escrita no PRIVACY.md. |
 | ESP-14 QA | PASSA | NASA NPR 7150.2D, MC/DC sobre validarSelecao: tabela com caso base e um par por condição em tests/esp-2026-12-31.test.ts, 3 de 3 condições provadas independentes. |
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Busca por img, picture, fundo raster e imagem dinamica na pagina: o Sankey e desenho vetorial e canvas, favicon SVG e capturas de baseline visual fora da interface. Sem imagem de conteudo, nao ha srcset para declarar. |
+| ESP-16 titulo da pagina | PASSA | Titulo unico descritivo conferido no index; filtros de periodo, categoria e cenario sao controles da mesma vista, sem troca de pagina. Nenhum nome de empresa entra no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Arquivo ilegivel do check-links justificado no lugar e goto inicial da QA visual virou aviso nomeado com a mensagem do erro. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com as variaveis das ferramentas e do k6, sem valor real, e protecao de .env acrescentada ao .gitignore. |
+| ESP-19 dependency review | PASSA | Conferido no ci.yml: so em pull_request, fail-on-severity high, action fixada por SHA completo. |
+| ESP-20 alerta acionavel | PASSA | Criterio proprio registrado no docs/SLO.md nesta data. |
+| ESP-21 esquema de modelo | N/A | Busca por treino, inferencia e biblioteca de modelo: fluxo financeiro calculado por regra deterministica sobre numeros simulados. Sem modelo servido, nao ha esquema de treino ou servico. |

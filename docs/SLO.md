@@ -18,3 +18,7 @@ combinado ao caixa-branca não tem superfície aqui. Gatilho nomeado:
 se o Sankey ganhar servidor próprio que responda a quem usa, esta
 decisão cai e entram sonda externa de sintoma, métrica interna de
 causa e regra de chamado ligando os dois, antes da estreia.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Chamar alguem so quando tres coisas aparecem juntas: o fluxo publicado mostra numero errado ou a pagina nao abre para quem visita, existe correcao possivel agora (voltar a release anterior ou corrigir o calculo) e o dano e visivel para quem decide pelo Sankey. Aviso de ferramenta, captura divergente sem erro de numero e lentidao isolada viram registro e painel, sem acordar ninguem.

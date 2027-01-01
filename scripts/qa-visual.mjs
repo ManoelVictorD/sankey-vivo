@@ -139,7 +139,7 @@ try {
     for (const padrao of cfg.estados.bloquear) {
       await page.route(new RegExp(padrao), (route) => route.abort());
     }
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch((e) => console.warn("qa-visual: goto inicial falhou, conferindo o estado mesmo assim:", e.message));
     await page.waitForTimeout(600);
     const carregando = await page.evaluate(() => {
       const el = document.querySelector('[data-estado="carregando"]');
